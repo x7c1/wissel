@@ -27,7 +27,7 @@ jobs:
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
@@ -92,7 +92,7 @@ jobs:
       - name: Create GitHub release
         if: steps.version-check.outputs.changed == 'true'
         id: gh-release
-        uses: softprops/action-gh-release@v3
+        uses: softprops/action-gh-release@v3.1.1
         with:
           tag_name: v${{ steps.version-check.outputs.version }}
           name: Release v${{ steps.version-check.outputs.version }}
@@ -119,7 +119,7 @@ jobs:
     steps:
       # Build the tagged commit, not whatever main has moved on to since.
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: v${{ needs.release.outputs.version }}
 
