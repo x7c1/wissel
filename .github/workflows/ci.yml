@@ -30,10 +30,9 @@ jobs:
       - name: Install system packages
         run: scripts/setup-system.sh
 
+      # With no toolchain name, rustup installs the one rust-toolchain.toml pins.
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          components: clippy, rustfmt
+        run: rustup toolchain install
 
       - name: Cache cargo
         uses: actions/cache@v6.1.0
@@ -42,7 +41,7 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             target
-          key: ${{ runner.os }}-cargo-${{ hashFiles('Cargo.lock') }}
+          key: ${{ runner.os }}-cargo-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
           restore-keys: |
             ${{ runner.os }}-cargo-
 
@@ -64,7 +63,7 @@ jobs:
         run: scripts/setup-system.sh
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+        run: rustup toolchain install
 
       - name: Cache cargo
         uses: actions/cache@v6.1.0
@@ -73,7 +72,7 @@ jobs:
             ~/.cargo/registry
             ~/.cargo/git
             target
-          key: ${{ runner.os }}-cargo-deb-${{ hashFiles('Cargo.lock') }}
+          key: ${{ runner.os }}-cargo-deb-${{ hashFiles('rust-toolchain.toml', 'Cargo.lock') }}
           restore-keys: |
             ${{ runner.os }}-cargo-deb-
 

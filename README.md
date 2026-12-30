@@ -28,6 +28,8 @@ Then choose Wissel under Settings → Apps → Default Apps → Web.
 
 Building needs Rust, `pkg-config`, and the GTK 4 and libadwaita development
 files. On Ubuntu, `scripts/setup-system.sh` installs everything except Rust.
+With [rustup](https://rustup.rs/), the version pinned in `rust-toolchain.toml`
+is installed the first time you run `cargo`.
 
 ```bash
 git clone https://github.com/x7c1/wissel.git

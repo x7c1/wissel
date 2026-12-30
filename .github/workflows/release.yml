@@ -32,9 +32,10 @@ jobs:
           fetch-depth: 0
 
       # cargo metadata reads the manifest, so the toolchain has to be
-      # available even when the version turns out to be unchanged.
+      # available even when the version turns out to be unchanged. With no
+      # toolchain name, rustup installs the one rust-toolchain.toml pins.
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+        run: rustup toolchain install
 
       - name: Check if version changed
         id: version-check
@@ -129,7 +130,7 @@ jobs:
         run: scripts/setup-system.sh
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+        run: rustup toolchain install
 
       - name: Install cargo-deb
         run: cargo install cargo-deb --locked

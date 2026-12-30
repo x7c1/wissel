@@ -44,8 +44,9 @@ jobs:
           fetch-depth: 0
           token: ${{ secrets.RELEASE_PAT }}
 
+      # With no toolchain name, rustup installs the one rust-toolchain.toml pins.
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
+        run: rustup toolchain install
 
       # cargo-edit gives us `cargo set-version`, which is the safest way
       # to bump the package version: it understands [package] boundaries
